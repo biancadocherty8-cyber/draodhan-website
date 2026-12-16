@@ -430,7 +430,7 @@ em{font-style:italic}
     2:{never:'Never',whitening:'Whitening only',composite:'Composite bonding or veneers',porcelain:'Porcelain veneers (replacing)'},
     3:{asap:'As soon as suitable','1-3':'Within the next 1–3 months','3-6':'3–6 months from now',exploring:'Just exploring for now'}
   };
-  var JF='https://api.jotform.com/form/261458624229058/submissions?apiKey=613f9734175dce7ec7dc0a5fe517dc8d';
+  var JF='https://submit.jotform.com/submit/261458624229058';
   var nQ=4, totalSteps=5, step=0, answers=[];
   var body=document.getElementById('hero-assess-body'),
       prog=document.getElementById('hero-assess-prog'), label=document.getElementById('hero-assess-label'), backBtn=document.getElementById('hero-assess-back');
@@ -471,14 +471,16 @@ em{font-style:italic}
     var phone=(document.getElementById('a-phone').value||'').trim();
     if(!name||!email){ return; }
     var b=new URLSearchParams();
-    b.append('submission[2]',OPTION_MAP[0][answers[0]]||'');
-    b.append('submission[3]',OPTION_MAP[1][answers[1]]||'');
-    b.append('submission[4]',OPTION_MAP[2][answers[2]]||'');
-    b.append('submission[5]',OPTION_MAP[3][answers[3]]||'');
-    b.append('submission[6]',name);
-    b.append('submission[7]',email);
-    b.append('submission[8_full]',phone);
-    fetch(JF,{method:'POST',body:b}).then(function(r){return r.json();}).catch(function(e){console.warn('JotForm error',e);});
+    b.append('formID','261458624229058');
+    b.append('q2_q2_radio0',OPTION_MAP[0][answers[0]]||'');
+    b.append('q3_q3_radio1',OPTION_MAP[1][answers[1]]||'');
+    b.append('q4_q4_radio2',OPTION_MAP[2][answers[2]]||'');
+    b.append('q5_q5_radio3',OPTION_MAP[3][answers[3]]||'');
+    b.append('q6_q6_textbox4',name);
+    b.append('q7_q7_email5',email);
+    b.append('q8_q8_phone6[full]',phone);
+    b.append('website','');
+    fetch(JF,{method:'POST',body:b,mode:'no-cors'}).catch(function(e){console.warn('JotForm error',e);});
     if(typeof fbq==='function'){ try{ fbq('track','Lead',{content_name:'Smile Assessment'}); }catch(e){} }
     step=totalSteps; render();
   }
