@@ -346,6 +346,17 @@ footer{background:#111012;padding:1.75rem 1.1rem;border-top:1px solid rgba(255,2
 @media(max-width:767px){.mob-cta{display:flex}body{padding-bottom:60px}}
 
 .hidden-card{display:none}
+.assess-photo{margin:0.85rem 0 0.25rem;padding-top:1rem;border-top:1px solid var(--line)}
+.assess-photo-head{font-size:0.82rem;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:0.55rem}
+.assess-photo-head span{font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:0.18rem 0.45rem;border-radius:999px;font-weight:500}
+.assess-photo-sub{font-size:0.72rem;color:var(--mid);line-height:1.6;font-weight:300;margin:0.4rem 0 0.7rem}
+.assess-photo-drop{display:flex;align-items:center;gap:0.7rem;padding:0.85rem 0.95rem;border:1px dashed var(--line);border-radius:2px;cursor:pointer;transition:border-color .15s,background .15s;background:var(--sand)}
+.assess-photo-drop:hover{border-color:var(--gold);background:rgba(168,134,74,0.05)}
+.assess-photo-drop.filled{border-style:solid;border-color:var(--gold);background:rgba(168,134,74,0.06)}
+.apd-icon{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-size:1rem;flex-shrink:0;line-height:1}
+.assess-photo-drop.filled .apd-icon{background:var(--gold);color:var(--ink)}
+.apd-text{font-size:0.78rem;color:var(--ink);font-weight:400}
+.assess-photo-consent{font-size:0.6rem;color:var(--lite);line-height:1.55;font-weight:300;margin-top:0.55rem}
 </style>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,16..72,400;1,16..72,400&display=swap" rel="stylesheet">
 <style id="adh-fonts">
@@ -384,7 +395,7 @@ footer{background:#111012;padding:1.75rem 1.1rem;border-top:1px solid rgba(255,2
           <a href="#assess" class="btn-gld">Take the smile assessment</a>
           <a href="https://bookings.zavy360.com/booking/caredentistry/locations/c96bfca6-f0a6-49d3-9ef2-f40e3a4d87d1/practitioner/30312/patient-type" target="_blank" rel="noopener" class="btn-gh">Book a consultation</a>
         </div>
-        <a href="https://www.instagram.com/dr.aodhan" target="_blank" rel="noopener" class="hero-ig">Followed by 58,000+ on Instagram <span aria-hidden="true">→</span></a>
+        <a href="https://www.instagram.com/dr.aodhan" target="_blank" rel="noopener" class="hero-ig">Followed by 42,000+ on Instagram <span aria-hidden="true">→</span></a>
         <div class="hero-tel">Or call us on <b>(02) 8319 2323</b></div>
         <div class="hero-stats">
           <div class="hs"><span class="hs-n">42<em>K</em></span><span class="hs-l">Instagram community</span></div>
@@ -398,97 +409,105 @@ footer{background:#111012;padding:1.75rem 1.1rem;border-top:1px solid rgba(255,2
       <div class="assess-card" id="assess" data-screen-label="03 Assessment">
         <div class="assess-eyebrow">Complimentary · 2 minutes</div>
         <h3 class="assess-title">Take the <em>smile assessment.</em></h3>
-        <p class="assess-sub">Four quick questions. We'll email you an indicative treatment overview and suitable options. All before you book anything.</p>
+        <p class="assess-cardsub">Five quick questions. We'll send you an indicative overview of suitable options, with no obligation to book.</p>
 
-        <div class="assess-progress" id="prog">
-          <div class="assess-dot done"></div>
-          <div class="assess-dot"></div>
-          <div class="assess-dot"></div>
-          <div class="assess-dot"></div>
-          <div class="assess-dot"></div>
+    <div class="assess-progress" id="prog">
+      <div class="assess-dot done"></div>
+      <div class="assess-dot"></div>
+      <div class="assess-dot"></div>
+      <div class="assess-dot"></div>
+      <div class="assess-dot"></div>
+      <div class="assess-dot"></div>
+    </div>
+
+    <form id="assess-form" onsubmit="event.preventDefault();">
+      <div class="assess-step active" data-step="0">
+        <div class="assess-q">What would you most like to change about your smile?</div>
+        <div class="assess-opts">
+          <button type="button" class="assess-opt" data-val="colour"><span class="assess-opt-bullet"></span>Tooth colour or staining</button>
+          <button type="button" class="assess-opt" data-val="shape"><span class="assess-opt-bullet"></span>Shape, edges or chips</button>
+          <button type="button" class="assess-opt" data-val="alignment"><span class="assess-opt-bullet"></span>Minor gaps or alignment</button>
+          <button type="button" class="assess-opt" data-val="full"><span class="assess-opt-bullet"></span>A full smile makeover</button>
+          <button type="button" class="assess-opt" data-val="unsure"><span class="assess-opt-bullet"></span>Not sure, I'd like advice</button>
+        </div>
+      </div>
+
+      <div class="assess-step" data-step="1"><div class="assess-q">Where are you based?</div><div class="assess-opts"><button type="button" class="assess-opt" data-val="Sydney"><span class="assess-opt-bullet"></span>Sydney</button><button type="button" class="assess-opt" data-val="Regional NSW or interstate"><span class="assess-opt-bullet"></span>Regional NSW or interstate</button><button type="button" class="assess-opt" data-val="Overseas"><span class="assess-opt-bullet"></span>Overseas</button></div><div class="assess-nav"><button type="button" class="assess-back" data-back>← Back</button></div></div>
+
+      <div class="assess-step" data-step="2">
+        <div class="assess-q">Have you had cosmetic dental work before?</div>
+        <div class="assess-opts">
+          <button type="button" class="assess-opt" data-val="never"><span class="assess-opt-bullet"></span>Never</button>
+          <button type="button" class="assess-opt" data-val="whitening"><span class="assess-opt-bullet"></span>Whitening only</button>
+          <button type="button" class="assess-opt" data-val="composite"><span class="assess-opt-bullet"></span>Composite bonding or veneers</button>
+          <button type="button" class="assess-opt" data-val="porcelain"><span class="assess-opt-bullet"></span>Porcelain veneers (replacing)</button>
+        </div>
+        <div class="assess-nav">
+          <button type="button" class="assess-back" data-back>← Back</button>
+        </div>
+      </div>
+
+      <div class="assess-step" data-step="3">
+        <div class="assess-q">When are you looking to begin?</div>
+        <div class="assess-opts">
+          <button type="button" class="assess-opt" data-val="asap"><span class="assess-opt-bullet"></span>As soon as suitable</button>
+          <button type="button" class="assess-opt" data-val="1-3"><span class="assess-opt-bullet"></span>Within the next 1 to 3 months</button>
+          <button type="button" class="assess-opt" data-val="3-6"><span class="assess-opt-bullet"></span>3 to 6 months from now</button>
+          <button type="button" class="assess-opt" data-val="exploring"><span class="assess-opt-bullet"></span>Just exploring for now</button>
+        </div>
+        <div class="assess-nav">
+          <button type="button" class="assess-back" data-back>← Back</button>
+        </div>
+      </div>
+
+      <div class="assess-step" data-step="4">
+        <div class="assess-q">A considered investment</div>
+        <p class="assess-subq" style="font-size:0.72rem;color:var(--mid);line-height:1.55;margin-top:-0.45rem;margin-bottom:1rem;font-weight:300">A full cosmetic case at this practice is bespoke and personally placed by Dr Aodhan. To help us send you the right information, which best describes your thinking?</p>
+        <div class="assess-opts">
+          <button type="button" class="assess-opt" data-val="invest"><span class="assess-opt-bullet"></span>I'm investing in the right outcome, happy to discuss what that requires</button>
+          <button type="button" class="assess-opt" data-val="budget"><span class="assess-opt-bullet"></span>I have a defined budget I'd like the treatment to fit within</button>
+          <button type="button" class="assess-opt" data-val="understand"><span class="assess-opt-bullet"></span>I'd like to understand the investment before deciding</button>
+          <button type="button" class="assess-opt" data-val="prefer-not"><span class="assess-opt-bullet"></span>I'd prefer not to share at this stage</button>
+        </div>
+        <div class="assess-nav">
+          <button type="button" class="assess-back" data-back>← Back</button>
+        </div>
+      </div>
+
+      <div class="assess-step" data-step="5">
+        <div class="assess-q">Where should we send your assessment?</div>
+        <input type="text" class="assess-input" id="a-name" placeholder="First name" required>
+        <input type="text" class="assess-input" id="a-last" placeholder="Last name" required>
+        <input type="email" class="assess-input" id="a-email" placeholder="Email address" required>
+        <input type="tel" class="assess-input" id="a-phone" placeholder="Mobile (optional)">
+
+        <div class="assess-photo">
+          <div class="assess-photo-head">Want a more personal response? <span>Optional</span></div>
+          <p class="assess-photo-sub">Add a quick photo of your smile and Dr Aodhan can make his reply more personal. A relaxed, natural smile in good light is perfect. Nothing clinical needed.</p>
+          <label class="assess-photo-drop" id="photoDrop">
+            <input type="file" id="a-photo" accept="image/*" hidden>
+            <span class="apd-icon">+</span>
+            <span class="apd-text" id="photoText">Add a photo of your smile</span>
+          </label>
+          <p class="assess-photo-consent">By adding a photo you agree it may be used to help personalise your reply. It is stored securely and never shared.</p>
         </div>
 
-        <form id="assess-form" onsubmit="event.preventDefault();">
+        <div class="assess-nav">
+          <button type="button" class="assess-back" data-back>← Back</button>
+          <button type="submit" class="btn-gld assess-next">Send my assessment</button>
+        </div>
+        <p class="assess-disc">Your assessment is indicative only and based on your answers. It does not replace a clinical examination, and suitability for any treatment must be assessed in person. Unsubscribe anytime.</p>
+      </div>
 
-          <div class="assess-step active" data-step="0">
-            <div class="assess-q">What would you most like to change about your smile?</div>
-            <div class="assess-opts">
-              <button type="button" class="assess-opt" data-val="colour"><span class="assess-opt-bullet"></span>Tooth colour / staining</button>
-              <button type="button" class="assess-opt" data-val="shape"><span class="assess-opt-bullet"></span>Shape, edges or chips</button>
-              <button type="button" class="assess-opt" data-val="alignment"><span class="assess-opt-bullet"></span>Minor gaps or alignment</button>
-              <button type="button" class="assess-opt" data-val="full"><span class="assess-opt-bullet"></span>A full smile makeover</button>
-              <button type="button" class="assess-opt" data-val="unsure"><span class="assess-opt-bullet"></span>Not sure, I'd like advice</button>
-            </div>
-          </div>
-
-          <div class="assess-step" data-step="1">
-            <div class="assess-q">How many teeth show when you smile?</div>
-            <div class="assess-opts">
-              <button type="button" class="assess-opt" data-val="4-6"><span class="assess-opt-bullet"></span>Around 4 to 6 (just the fronts)</button>
-              <button type="button" class="assess-opt" data-val="8"><span class="assess-opt-bullet"></span>Around 8</button>
-              <button type="button" class="assess-opt" data-val="10+"><span class="assess-opt-bullet"></span>10 or more (broad smile)</button>
-              <button type="button" class="assess-opt" data-val="not-sure"><span class="assess-opt-bullet"></span>Not sure</button>
-            </div>
-          </div>
-
-          <div class="assess-step" data-step="2">
-            <div class="assess-q">Have you had cosmetic dental work before?</div>
-            <div class="assess-opts">
-              <button type="button" class="assess-opt" data-val="never"><span class="assess-opt-bullet"></span>Never</button>
-              <button type="button" class="assess-opt" data-val="whitening"><span class="assess-opt-bullet"></span>Whitening only</button>
-              <button type="button" class="assess-opt" data-val="composite"><span class="assess-opt-bullet"></span>Composite bonding or veneers</button>
-              <button type="button" class="assess-opt" data-val="porcelain"><span class="assess-opt-bullet"></span>Porcelain veneers (replacing)</button>
-            </div>
-          </div>
-
-          <div class="assess-step" data-step="3">
-            <div class="assess-q">When are you looking to begin?</div>
-            <div class="assess-opts">
-              <button type="button" class="assess-opt" data-val="asap"><span class="assess-opt-bullet"></span>As soon as suitable</button>
-              <button type="button" class="assess-opt" data-val="1-3"><span class="assess-opt-bullet"></span>Within the next 1 to 3 months</button>
-              <button type="button" class="assess-opt" data-val="3-6"><span class="assess-opt-bullet"></span>3 to 6 months from now</button>
-              <button type="button" class="assess-opt" data-val="exploring"><span class="assess-opt-bullet"></span>Just exploring for now</button>
-            </div>
-          </div>
-
-          <div class="assess-step" data-step="4">
-            <div class="assess-q">Where should we email your assessment?</div>
-            <input type="text" class="assess-input" id="a-name" placeholder="Your first name" required>
-            <input type="email" class="assess-input" id="a-email" placeholder="Email address" required>
-            <input type="tel" class="assess-input" id="a-phone" placeholder="Mobile (optional)">
-
-            <div class="assess-photo-divider"></div>
-            <div class="assess-photo-section">
-              <div class="assess-photo-header">
-                <h4>Want a more personal response?</h4>
-                <span class="assess-photo-badge">OPTIONAL</span>
-              </div>
-              <p class="assess-photo-desc">Add a quick photo of your smile and Dr Aodhan will tailor his reply to what he can see. A relaxed, natural smile in good light is perfect. Nothing clinical needed.</p>
-              <label class="assess-photo-uploader" for="a-photo" id="a-photo-uploader">
-                <span class="assess-photo-plus" id="a-photo-icon">+</span>
-                <span id="a-photo-label">Add a photo of your smile</span>
-              </label>
-              <input type="file" id="a-photo" accept="image/jpeg,image/png,image/heic,image/webp" style="display:none">
-              <p class="assess-photo-privacy">By adding a photo you agree it may be used to assess your enquiry. It is stored securely and never shared.</p>
-            </div>
-
-            <div class="assess-nav">
-              <button type="button" class="assess-back" data-back>← Back</button>
-              <button type="submit" class="btn-gld assess-next">Send my assessment</button>
-            </div>
-            <p class="assess-disc">Your assessment is indicative only and based on your answers. It does not replace a clinical examination. Suitability for any treatment must be assessed in person. Unsubscribe anytime.</p>
-          </div>
-
-          <div class="assess-step" data-step="5">
-            <div class="assess-done">
-              <div class="checkmark">✓</div>
-              <h4>Thank you. <em>Check your inbox.</em></h4>
-              <p>Your personalised assessment is on its way. If a consultation looks like the right next step, the team will be in touch to schedule an in‑person appointment at Circular Quay.</p>
-              <a href="https://bookings.zavy360.com/booking/caredentistry/locations/c96bfca6-f0a6-49d3-9ef2-f40e3a4d87d1/practitioner/30312/patient-type" target="_blank" rel="noopener" class="btn-d">Or book a consultation now</a>
-            </div>
-          </div>
-
-        </form>
+      <div class="assess-step" data-step="6">
+        <div class="assess-done">
+          <div class="checkmark">✓</div>
+          <h4>Thank you. <em>Check your inbox.</em></h4>
+          <p>Your assessment is on its way. If a consultation looks like the right next step, the team will be in touch to arrange an in-person appointment at Circular Quay.</p>
+          <a href="/book" class="btn-d">Or book a consultation now</a>
+        </div>
+      </div>
+    </form>
       </div>
     </div>
   </div>
@@ -505,7 +524,7 @@ footer{background:#111012;padding:1.75rem 1.1rem;border-top:1px solid rgba(255,2
     <div class="ig-head">
       <div>
         <h3>Follow Dr Aodhan on <em>Instagram</em></h3>
-        <div class="meta"><span>@dr.aodhan</span><span>·</span><span>58,000+ followers</span><span>·</span><a href="https://www.instagram.com/dr.aodhan" target="_blank" rel="noopener">Follow →</a></div>
+        <div class="meta"><span>@dr.aodhan</span><span>·</span><span>42,000+ followers</span><span>·</span><a href="https://www.instagram.com/dr.aodhan" target="_blank" rel="noopener">Follow →</a></div>
       </div>
       <a href="https://www.instagram.com/dr.aodhan" target="_blank" rel="noopener" class="btn-o">View Instagram</a>
     </div>
@@ -686,219 +705,162 @@ footer{background:#111012;padding:1.75rem 1.1rem;border-top:1px solid rgba(255,2
 </a>
 
 <script>
-// SMILE ASSESSMENT STATE MACHINE
 (function(){
-  const STEPS = 5; // 0..4 then thank-you step 5
   let current = 0;
   const answers = {};
-
   function renderProgress(){
-    const dots = document.querySelectorAll('#prog .assess-dot');
-    dots.forEach((d,i) => d.classList.toggle('done', i <= current));
+    document.querySelectorAll('#prog .assess-dot').forEach((d,i)=>d.classList.toggle('done', i <= current));
   }
-
   function goTo(n){
     current = n;
-    document.querySelectorAll('.assess-step').forEach(s => s.classList.remove('active'));
-    const target = document.querySelector(`.assess-step[data-step="${n}"]`);
-    if(target) target.classList.add('active');
+    document.querySelectorAll('.assess-step').forEach(s=>s.classList.remove('active'));
+    const t = document.querySelector('.assess-step[data-step="'+n+'"]');
+    if(t) t.classList.add('active');
     renderProgress();
-    // scroll the assessment card into view for mobile
-    if(window.innerWidth < 768){
-      const card = document.getElementById('assess');
-      if(card) card.scrollIntoView({block:'start', behavior:'smooth'});
-    }
   }
-
-  // Auto-advance on option click
-  document.querySelectorAll('.assess-step[data-step]').forEach(step => {
-    const idx = parseInt(step.dataset.step, 10);
-    if(idx >= 4) return; // last step has its own submit
-    step.querySelectorAll('.assess-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        step.querySelectorAll('.assess-opt').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.assess-step[data-step]').forEach(step=>{
+    const idx = parseInt(step.dataset.step,10);
+    if(idx >= 5) return;
+    step.querySelectorAll('.assess-opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        step.querySelectorAll('.assess-opt').forEach(b=>b.classList.remove('selected'));
         btn.classList.add('selected');
         answers[idx] = btn.dataset.val;
-        // tiny delay for the visual feedback
-        setTimeout(() => goTo(idx + 1), 220);
+        setTimeout(()=>goTo(idx+1),220);
       });
     });
   });
-
-  // Back button
-  document.querySelectorAll('[data-back]').forEach(b => {
-    b.addEventListener('click', () => {
-      if(current > 0) goTo(current - 1);
-    });
-  });
-
-  // JotForm REST API submission. Custom UI stays on this page; submissions land in JotForm dashboard.
-  // NOTE: The API key below is readable in page source. If abused, regenerate it in JotForm Settings → API.
-  // Long-term: relocate this key behind a Netlify Function so it never reaches the browser.
-  const JOTFORM_FORM_ID = '261458624229058';
-  const JOTFORM_API_KEY = '4ceb50c2ad2f4830f1c9b1da27552e4b';
-  const JOTFORM_API_URL = 'https://api.jotform.com/form/' + JOTFORM_FORM_ID + '/submissions?apiKey=' + JOTFORM_API_KEY;
-  // For submissions WITH a photo we use the classic submit endpoint instead — it natively handles
-  // multipart file uploads (the REST API submissions endpoint does not). Opaque response (no-cors)
-  // is fine because we just need to fire-and-forget.
-  const JOTFORM_SUBMIT_URL = 'https://submit.jotform.com/submit/' + JOTFORM_FORM_ID + '/';
-
-  // Map in-page option codes to the exact JotForm option text
-  const OPTION_MAP = {
-    0: {colour:'Tooth colour or staining', shape:'Shape, edges or chips', alignment:'Minor gaps or alignment', full:'A full smile makeover', unsure:"Not sure — I'd like advice"},
-    1: {'4-6':'Around 4–6 (just the fronts)', '8':'Around 8', '10+':'10 or more (broad smile)', 'not-sure':'Not sure'},
-    2: {never:'Never', whitening:'Whitening only', composite:'Composite bonding or veneers', porcelain:'Porcelain veneers (replacing)'},
-    3: {asap:'As soon as suitable', '1-3':'Within the next 1–3 months', '3-6':'3–6 months from now', exploring:'Just exploring for now'}
-  };
-
-  function postToJotForm(answers){
-    // Two paths:
-    //   (a) No photo → URLSearchParams to the REST API (proven, returns JSON we can read)
-    //   (b) Photo attached → multipart FormData to the classic submit endpoint (handles files natively)
-    if(!answers.photo){
+  document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{ if(current>0) goTo(current-1); }));
+  const form = document.getElementById('assess-form');
+  if(form){
+    const photoInput=document.getElementById('a-photo');
+    const photoDrop=document.getElementById('photoDrop');
+    const photoText=document.getElementById('photoText');
+    if(photoInput){
+      photoInput.addEventListener('change',()=>{
+        if(photoInput.files && photoInput.files.length){
+          photoText.textContent=photoInput.files[0].name;
+          photoDrop.classList.add('filled');
+        }else{
+          photoText.textContent='Add a photo of your smile';
+          photoDrop.classList.remove('filled');
+        }
+      });
+    }
+    // JotForm submissions go through a same-origin proxy at /api/submit
+    // (Cloudflare Pages Function holds the API key server-side).
+    const JOTFORM_API_URL = '/api/submit';
+    // --- Lead attribution (UTM + referrer) --------------------------------
+    // Captured once per session so a Meta ad click is still recorded even if
+    // the visitor moves between pages before submitting. Posted as the hidden
+    // JotForm "Lead Source" field (qid 15) and recorded in the Submissions Log.
+    const LEAD_SOURCE = (function(){
+      try {
+        var KEY = 'da_lead_source';
+        var saved = sessionStorage.getItem(KEY);
+        if (saved) return saved;
+        var qp = new URLSearchParams(window.location.search);
+        var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
+        var parts = [];
+        keys.forEach(function(k){ var v = qp.get(k); if (v) parts.push(k + '=' + v); });
+        if (document.referrer) parts.push('referrer=' + document.referrer);
+        parts.push('landing=' + window.location.pathname);
+        parts.push('ts=' + new Date().toISOString());
+        var val = parts.join(' | ');
+        try { sessionStorage.setItem(KEY, val); } catch(e){}
+        return val;
+      } catch(e){ return ''; }
+    })();
+    const OPTION_MAP = {
+      0: {colour:'Tooth colour or staining', shape:'Shape, edges or chips', alignment:'Minor gaps or alignment', full:'A full smile makeover', unsure:"Not sure — I'd like advice"},
+      1: {'Sydney':'Sydney','Regional NSW or interstate':'Regional NSW or interstate','Overseas':'Overseas'},
+      2: {never:'Never', whitening:'Whitening only', composite:'Composite bonding or veneers', porcelain:'Porcelain veneers (replacing)'},
+      3: {asap:'As soon as suitable', '1-3':'Within the next 1–3 months', '3-6':'3–6 months from now', exploring:'Just exploring for now'},
+      4: {'invest':"I'm investing in the right outcome, happy to discuss what that requires", 'budget':"I have a defined budget I'd like the treatment to fit within", 'understand':"I'd like to understand the investment before deciding", 'prefer-not':"I'd prefer not to share at this stage"}
+    };
+    // Resize photo and re-encode JPEG, shrinking until the base64 string
+    // fits under JotForm's 65,535-byte TEXT field limit. Starts at 800px /
+    // q0.65 and steps down progressively if the encoded payload is still
+    // too big. Target keeps top of envelope ~60,000 base64 chars for safety.
+    function processPhoto(file){
+      return new Promise((resolve) => {
+        if(!file){ resolve(''); return; }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const TEXT_LIMIT = 60000; // bytes of base64; under MySQL TEXT 65535
+            const attempts = [
+              {max: 800, q: 0.65},
+              {max: 700, q: 0.6},
+              {max: 600, q: 0.55},
+              {max: 500, q: 0.5},
+              {max: 400, q: 0.5}
+            ];
+            let out = '';
+            for (var i = 0; i < attempts.length; i++) {
+              const a = attempts[i];
+              let w = img.naturalWidth, h = img.naturalHeight;
+              if(w > a.max || h > a.max){
+                if(w >= h){ h = Math.round(h * a.max / w); w = a.max; }
+                else { w = Math.round(w * a.max / h); h = a.max; }
+              }
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              const dataUrl = c.toDataURL('image/jpeg', a.q);
+              if (dataUrl.length <= TEXT_LIMIT) { out = dataUrl; break; }
+              out = dataUrl; // remember the latest attempt
+            }
+            resolve(out);
+          };
+          img.onerror = () => resolve('');
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+    async function postToJotForm(a){
+      // Text-only submission to REST API. Photo is resized client-side and packed
+      // into hidden field submission[13] (qid photoData) as a base64 data URL.
+      const photoB64 = a.photo ? await processPhoto(a.photo) : '';
       const body = new URLSearchParams();
-      body.append('submission[2]', OPTION_MAP[0][answers[0]] || '');
-      body.append('submission[3]', OPTION_MAP[1][answers[1]] || '');
-      body.append('submission[4]', OPTION_MAP[2][answers[2]] || '');
-      body.append('submission[5]', OPTION_MAP[3][answers[3]] || '');
-      body.append('submission[6]', answers.name || '');
-      body.append('submission[7]', answers.email || '');
-      body.append('submission[8_full]', answers.phone || '');
+      body.append('submission[2]', OPTION_MAP[0][a[0]] || '');
+      body.append('submission[3]', OPTION_MAP[1][a[1]] || '');
+      body.append('submission[4]', OPTION_MAP[2][a[2]] || '');
+      body.append('submission[5]', OPTION_MAP[3][a[3]] || '');
+      body.append('submission[10]', OPTION_MAP[4][a[4]] || '');
+      body.append('submission[6]', a.name || '');
+      body.append('submission[14]', a.last || '');
+      body.append('submission[7]', a.email || '');
+      body.append('submission[8_full]', a.phone || '');
+      if(photoB64){ body.append('submission[13]', photoB64); }
+      body.append('submission[15]', LEAD_SOURCE);
       fetch(JOTFORM_API_URL, { method: 'POST', body: body })
         .then(r => r.json())
         .then(d => { if(!d || d.responseCode !== 200) console.warn('JotForm submit issue', d); })
-        .catch(err => console.warn('JotForm submit error', err));
-    } else {
-      const body = new FormData();
-      body.append('submission[2]', OPTION_MAP[0][answers[0]] || '');
-      body.append('submission[3]', OPTION_MAP[1][answers[1]] || '');
-      body.append('submission[4]', OPTION_MAP[2][answers[2]] || '');
-      body.append('submission[5]', OPTION_MAP[3][answers[3]] || '');
-      body.append('submission[6]', answers.name || '');
-      body.append('submission[7]', answers.email || '');
-      body.append('submission[8_full]', answers.phone || '');
-      body.append('submission[12]', answers.photo, answers.photo.name);
-      fetch(JOTFORM_SUBMIT_URL, { method: 'POST', body: body, mode: 'no-cors' })
-        .catch(err => console.warn('JotForm submit (with photo) error', err));
+        .catch(err => console.warn('JotForm submit error', err))
+        .finally(() => { window.location.assign('/thank-you'); });
     }
-  }
-
-  // Photo upload UI: show filename and tick when selected
-  (function(){
-    const input = document.getElementById('a-photo');
-    const uploader = document.getElementById('a-photo-uploader');
-    const label = document.getElementById('a-photo-label');
-    const icon = document.getElementById('a-photo-icon');
-    if(!input) return;
-    input.addEventListener('change', () => {
-      const f = input.files && input.files[0];
-      if(f){
-        uploader.classList.add('has-file');
-        const name = f.name.length > 32 ? f.name.slice(0, 29) + '…' : f.name;
-        label.textContent = name;
-        icon.textContent = '✓';
-      } else {
-        uploader.classList.remove('has-file');
-        label.textContent = 'Add a photo of your smile';
-        icon.textContent = '+';
-      }
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const name=document.getElementById('a-name').value.trim();
+      const last=document.getElementById('a-last').value.trim();
+      const email=document.getElementById('a-email').value.trim();
+      const phone=document.getElementById('a-phone').value.trim();
+      const photoInput=document.getElementById('a-photo');
+      const photo = photoInput && photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
+      if(!name||!last||!email) return;
+      answers.name=name; answers.last=last; answers.email=email; answers.phone=phone; answers.photo=photo;
+      postToJotForm(answers);
+      if(typeof fbq==='function'){try{fbq('track','Lead',{content_name:'Enquiry'});}catch(e){}}
+      console.log('[Smile Assessment submission]', answers);
+      goTo(6);
     });
-  })();
-
-  // Submit final step
-  document.getElementById('assess-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('a-name').value.trim();
-    const email = document.getElementById('a-email').value.trim();
-    const phone = document.getElementById('a-phone').value.trim();
-    const photoInput = document.getElementById('a-photo');
-    const photo = photoInput && photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
-    if(!name || !email) return;
-    answers.name = name; answers.email = email; answers.phone = phone; answers.photo = photo;
-    // Send to JotForm backend (custom UI preserved)
-    postToJotForm(answers);
-    // Meta Pixel Lead event (fires only if pixel installed)
-    if(typeof fbq === 'function') { try { fbq('track','Lead',{content_name:'Smile Assessment'}); } catch(e){} }
-    // gtag / google analytics conversion (fires only if gtag installed)
-    if(typeof gtag === 'function') { try { gtag('event','generate_lead',{event_category:'assessment'}); } catch(e){} }
-    console.log('[Smile Assessment submission]', answers);
-    goTo(5);
-  });
+  }
 })();
 
-// Build B/A gallery
-(function(){
-  const grid = document.getElementById('ba-grid');
-  const countEl = document.getElementById('gal-count');
-  const cases = [
-    {n:1, label:'10 upper porcelain veneers + lower teeth whitening'},
-    {n:2, label:'10 upper porcelain veneers + lower teeth whitening'},
-    {n:3, label:'10 upper porcelain veneers + lower teeth whitening'},
-    {n:4, label:'10 upper and 10 lower porcelain veneers'},
-    {n:5, label:'8 upper porcelain veneers'},
-    {n:6, label:'8 upper porcelain veneers'},
-    {n:7, label:'Clear aligners followed by 10 upper porcelain veneers and 8 lower composite veneers'},
-    {n:8, label:'10 upper and 10 lower porcelain veneers'},
-    {n:9, label:'10 upper and 10 lower porcelain veneers'},
-    {n:10, label:'10 upper porcelain veneers and 6 lower composite veneers'},
-    {n:11, label:'10 upper porcelain veneers'},
-    {n:12, label:'12 upper and lower porcelain veneers/veneerlays'},
-    {n:13, label:'10 upper composite veneers'},
-    {n:14, label:'8 upper porcelain veneers'},
-    {n:15, label:'12 upper and lower porcelain veneers/veneerlays'},
-    {n:16, label:'8 upper porcelain veneers'},
-    {n:17, label:'10 upper and 10 lower porcelain veneers'},
-    {n:18, label:'12 upper and lower porcelain veneers/veneerlays'},
-    {n:19, label:'12 upper and lower porcelain veneers/veneerlays'},
-    {n:20, label:'10 upper porcelain veneers'}
-  ];
-  cases.forEach((c) => {
-    const nn = String(c.n).padStart(2, '0');
-    const card = document.createElement('div');
-    card.className = 'bac';
-    card.dataset.type = 'porcelain';
-    card.innerHTML = `
-      <div class="ba-imgs">
-        <div class="ba-side"><img src="cases/case-${nn}-before.jpg?v=2" loading="lazy" alt="Case ${nn} before"><span class="blbl">Before</span></div>
-        <div class="ba-side"><img src="cases/case-${nn}-after.jpg?v=2" loading="lazy" alt="Case ${nn} after"><span class="blbl a">After</span></div>
-        <div class="ba-sep"></div>
-      </div>
-      <div class="ba-foot">
-        <div class="ba-tx">Case ${nn}</div>
-        <div class="ba-nt">${c.label}</div>
-        <div class="ba-when">After image: ~3 weeks post-procedure</div>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
-  if(countEl) countEl.textContent = cases.length + ' cases shown';
-})();
-
-// Instagram tile placeholders
-(function(){
-  const grid = document.getElementById('ig-grid');
-  if(!grid) return;
-  const tiles = [
-    {dark:false, cap:'Watch reel', url:'https://www.instagram.com/reel/DPscnuGj5Do/'},
-    {dark:true,  cap:'Watch reel', url:'https://www.instagram.com/reel/DOMxDQak625/'},
-    {dark:false, cap:'Watch reel', url:'https://www.instagram.com/reel/DLpMmkvJRxc/'}
-  ];
-  const TOOTH_SVG = `<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 60 Q 100 30 140 60 Q 150 110 130 150 Q 110 175 100 165 Q 90 175 70 150 Q 50 110 60 60" stroke="currentColor" stroke-width="1.5"/></svg>`;
-  const SMILE_SVG = `<svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 28 Q 100 88 190 28" stroke="currentColor" stroke-width="1.5"/><g stroke="currentColor" stroke-width="1"><rect x="50" y="32" width="14" height="24" rx="2"/><rect x="66" y="32" width="14" height="24" rx="2"/><rect x="82" y="32" width="14" height="24" rx="2"/><rect x="98" y="32" width="14" height="24" rx="2"/><rect x="114" y="32" width="14" height="24" rx="2"/><rect x="130" y="32" width="14" height="24" rx="2"/></g></svg>`;
-  tiles.forEach((t, i) => {
-    const tile = document.createElement('a');
-    tile.href = t.url;
-    tile.target = '_blank';
-    tile.rel = 'noopener';
-    tile.className = 'ig-tile';
-    const nn = String(i + 1).padStart(2, '0');
-    tile.innerHTML = `
-      <img src="cases/ig-reel-${nn}.jpg" loading="lazy" alt="Instagram reel">
-      <span class="ig-tile-cap">${t.cap}</span>
-    `;
-    grid.appendChild(tile);
-  });
-})();
 </script>
 
 </body>
