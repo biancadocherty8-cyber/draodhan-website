@@ -114,55 +114,41 @@ footer{background:#111012;padding:1.5rem 1.1rem;border-top:1px solid rgba(255,25
   </div>
 </header>
 <style>
-.pg-hero{background:var(--ink);color:var(--white);padding:5.5rem 1.1rem 3rem;position:relative;overflow:hidden}
-.pg-hero::before{content:'';position:absolute;top:-30%;right:-15%;width:55%;height:120%;background:radial-gradient(circle,rgba(196,164,110,0.14),transparent 70%);pointer-events:none}
-.pg-in{position:relative;max-width:760px}
+.pg-hero{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+.pg-hin{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr}
+.pg-htext{padding:5rem 1.1rem 2.6rem;position:relative;z-index:1}
+.pg-himg{position:relative;min-height:62vw;max-height:380px;background:linear-gradient(155deg,#2a2825,#16140f);overflow:hidden}
+.pg-himg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pg-ey{font-size:0.58rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.1rem}
-.pg-h1{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:400;line-height:1.1;margin-bottom:1.1rem}
+.pg-h1{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:400;line-height:1.1;margin-bottom:1.1rem}
 .pg-h1 em{font-style:italic;color:var(--gold2)}
-.pg-lead{font-size:0.95rem;color:rgba(253,252,250,0.72);line-height:1.85;font-weight:300;max-width:60ch}
-.pg-sec{padding:2.5rem 1.1rem;background:var(--white)}
+.pg-lead{font-size:0.95rem;color:rgba(253,252,250,0.74);line-height:1.85;font-weight:300;max-width:52ch}
+@media(min-width:768px){.pg-hin{grid-template-columns:1.02fr 0.98fr;align-items:stretch}.pg-htext{padding:7rem 3.5rem 7rem 5rem;display:flex;flex-direction:column;justify-content:center}.pg-himg{min-height:0;max-height:none}.pg-h1{font-size:3.4rem}.pg-lead{font-size:1.05rem}}
+.pg-sec{padding:3rem 1.1rem;background:var(--white)}
 .pg-sec.sand{background:var(--sand)}
-.pg-sec h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;line-height:1.25;color:var(--ink);margin-bottom:0.9rem}
+.pg-wrap{max-width:900px;margin:0 auto}
+.pg-sec h2{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:400;line-height:1.22;color:var(--ink);margin-bottom:0.9rem}
 .pg-sec h2 em{font-style:italic;color:var(--gold)}
-.pg-sec p{font-size:0.9rem;color:var(--mid);line-height:1.85;font-weight:300;max-width:64ch;margin-bottom:0.9rem}
+.pg-sec p{font-size:0.9rem;color:var(--mid);line-height:1.85;font-weight:300;max-width:66ch;margin-bottom:0.9rem}
 .pg-sec a.inln{color:var(--gold);text-decoration:underline}
+.pg-band{background:var(--ink)}
+.pg-bimg{aspect-ratio:16/8;background:linear-gradient(155deg,#2a2825,#16140f);position:relative;overflow:hidden}
+.pg-bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-width:768px){.pg-sec{padding:4.5rem 5rem}.pg-sec h2{font-size:2rem}.pg-bimg{aspect-ratio:16/5}}
 .faq .q{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);margin:1.2rem 0 0.4rem}
-.faq .a{font-size:0.88rem;color:var(--mid);line-height:1.8;font-weight:300;max-width:64ch;padding-bottom:1rem;border-bottom:1px solid var(--line)}
-.risk-note{background:var(--sand2);border:1px solid var(--line);border-radius:2px;padding:1.1rem 1.2rem;margin-top:1.25rem;font-size:0.78rem;color:var(--mid);line-height:1.75;max-width:70ch}
+.faq .a{font-size:0.88rem;color:var(--mid);line-height:1.8;font-weight:300;max-width:66ch;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.risk-note{background:var(--sand2);border:1px solid var(--line);border-radius:2px;padding:1.1rem 1.2rem;margin-top:1.3rem;font-size:0.78rem;color:var(--mid);line-height:1.75;max-width:72ch}
 .risk-note strong{color:var(--ink);font-weight:500}
-.pg-cta{background:var(--ink);color:var(--white);padding:3rem 1.1rem;text-align:center}
-.pg-cta h2{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:400;margin-bottom:0.8rem}
+.pg-cta{background:var(--ink);color:var(--white);padding:3.2rem 1.1rem;text-align:center}
+.pg-cta h2{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:400;margin-bottom:0.8rem}
 .pg-cta h2 em{font-style:italic;color:var(--gold2)}
 .pg-cta p{font-size:0.85rem;color:rgba(253,252,250,0.6);line-height:1.7;font-weight:300;max-width:48ch;margin:0 auto 1.6rem}
 .pg-btns{display:flex;flex-direction:column;gap:0.6rem;align-items:center}
 .pg-btn{display:inline-block;background:var(--gold);color:var(--ink);padding:0.95rem 2rem;border-radius:2px;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500}
 .pg-btn.o{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.3)}
-@media(min-width:768px){.pg-hero{padding:7.5rem 5rem 4.5rem}.pg-h1{font-size:3.6rem}.pg-lead{font-size:1.05rem}.pg-sec{padding:4.5rem 5rem}.pg-sec h2{font-size:2.1rem}.pg-cta{padding:5rem}.pg-btns{flex-direction:row;justify-content:center}}
+@media(min-width:768px){.pg-cta{padding:5rem}.pg-btns{flex-direction:row;justify-content:center}}
 </style>
-<section class="pg-hero"><div class="pg-in">
-<div class="pg-ey">Veneer costs · Circular Quay, Sydney</div>
-<h1 class="pg-h1">What veneers cost, and <em>why it varies</em></h1>
-<p class="pg-lead">The cost of porcelain veneers and composite bonding depends on the number of teeth, materials, planning and any preparatory treatment required. Dr Aodhan provides an individual written treatment plan following clinical assessment.</p>
-</div></section>
-<section class="pg-sec"><h2>What changes the price?</h2>
-<p>The number of teeth, porcelain laboratory work, composite placement, existing fillings, gum health, tooth alignment and any whitening or aligner treatment may affect the overall cost.</p></section>
-<section class="pg-sec sand"><h2>What is included?</h2>
-<p>The written quote should identify diagnostic records, design, a temporary trial smile where indicated, final restorations and review appointments. Not every case requires the same stages.</p></section>
-<section class="pg-sec"><h2>Payment options</h2>
-<p>Our team can provide information about the payment methods accepted at our practice.</p></section>
-<section class="pg-sec sand"><h2>Long-term costs</h2>
-<p>Porcelain and composite restorations may require maintenance, repair or replacement. A lower initial fee does not necessarily reflect total long-term cost.</p></section>
-<section class="pg-sec"><h2>Medicare and private health funds</h2>
-<p>Cosmetic dental treatment is not covered by Medicare. Private health fund rebates, where applicable, depend on the fund, policy and item.</p></section>
-<section class="pg-sec sand"><h2>Common questions</h2>
-<div class="faq">
-<div class="q">Can I get a quote from photos?</div><div class="a">Photos may help a preliminary discussion, but an accurate plan generally requires examination.</div>
-</div>
-<div class="risk-note"><strong>Before you proceed.</strong> Veneer treatment may involve irreversible preparation, sensitivity, fracture, debonding and replacement. Suitability requires clinical assessment. Information on this page is general and is not a substitute for individual clinical advice.</div></section>
-<section class="pg-cta"><h2>Get a plan built <em>for you.</em></h2>
-<p>A written treatment plan and costs follow a clinical assessment. Book a consultation with Dr Aodhan.</p>
-<div class="pg-btns"><a class="pg-btn" href="/book/">Book a consultation</a><a class="pg-btn o" href="/#assessment">Take the Smile Assessment</a></div></section>
+<section class="pg-hero"><div class="pg-hin"><div class="pg-htext"><div class="pg-ey">Veneer costs · Circular Quay, Sydney</div><h1 class="pg-h1">What veneers cost, and <em>why it varies</em></h1><p class="pg-lead">The cost of porcelain veneers and composite bonding depends on the number of teeth, materials, planning and any preparatory treatment required. Dr Aodhan provides an individual written treatment plan following clinical assessment.</p></div><div class="pg-himg"><img src="/the-aodhan-method/method-band-2.jpg" alt="Porcelain veneers" onerror="this.style.display='none'"></div></div></section><section class="pg-sec "><div class="pg-wrap"><h2>What changes the price?</h2><p>The number of teeth, porcelain laboratory work, composite placement, existing fillings, gum health, tooth alignment and any whitening or aligner treatment may affect the overall cost.</p></div></section><section class="pg-sec sand"><div class="pg-wrap"><h2>What is included?</h2><p>The written quote should identify diagnostic records, design, a temporary trial smile where indicated, final restorations and review appointments. Not every case requires the same stages.</p></div></section><section class="pg-band"><div class="pg-bimg"><img src="/cosmetic-treatments/opera-house.jpg" alt="Circular Quay, Sydney" onerror="this.style.display='none'"></div></section><section class="pg-sec "><div class="pg-wrap"><h2>Payment options</h2><p>Our team can provide information about the payment methods accepted at our practice.</p></div></section><section class="pg-sec sand"><div class="pg-wrap"><h2>Long-term costs</h2><p>Porcelain and composite restorations may require maintenance, repair or replacement. A lower initial fee does not necessarily reflect total long-term cost.</p></div></section><section class="pg-sec "><div class="pg-wrap"><h2>Medicare and private health funds</h2><p>Cosmetic dental treatment is not covered by Medicare. Private health fund rebates, where applicable, depend on the fund, policy and item.</p></div></section><section class="pg-sec sand"><div class="pg-wrap"><h2>Common questions</h2><div class="faq"><div class="q">Can I get a quote from photos?</div><div class="a">Photos may help a preliminary discussion, but an accurate plan generally requires examination.</div></div><div class="risk-note"><strong>Before you proceed.</strong> Veneer treatment may involve irreversible preparation, sensitivity, fracture, debonding and replacement. Suitability requires clinical assessment. Information on this page is general and is not a substitute for individual clinical advice.</div></div></section><section class="pg-cta"><h2>Get a plan built <em>for you.</em></h2><p>A written treatment plan and costs follow a clinical assessment. Book a consultation with Dr Aodhan.</p><div class="pg-btns"><a class="pg-btn" href="/book/">Book a consultation</a><a class="pg-btn o" href="/#assessment">Take the Smile Assessment</a></div></section>
 <footer>
   <span class="fl">Dr Aodhan Docherty</span>
   <p class="freg">All procedures carry potential risks. Outcomes vary and cannot be guaranteed. <a href="/treatment-information/" style="color:rgba(253,252,250,0.3);text-decoration:underline">Treatment information →</a></p>
