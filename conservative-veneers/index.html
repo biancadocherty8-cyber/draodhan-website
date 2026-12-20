@@ -114,54 +114,41 @@ footer{background:#111012;padding:1.5rem 1.1rem;border-top:1px solid rgba(255,25
   </div>
 </header>
 <style>
-.pg-hero{background:var(--ink);color:var(--white);padding:5.5rem 1.1rem 3rem;position:relative;overflow:hidden}
-.pg-hero::before{content:'';position:absolute;top:-30%;right:-15%;width:55%;height:120%;background:radial-gradient(circle,rgba(196,164,110,0.14),transparent 70%);pointer-events:none}
-.pg-in{position:relative;max-width:760px}
+.pg-hero{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+.pg-hin{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr}
+.pg-htext{padding:5rem 1.1rem 2.6rem;position:relative;z-index:1}
+.pg-himg{position:relative;min-height:62vw;max-height:380px;background:linear-gradient(155deg,#2a2825,#16140f);overflow:hidden}
+.pg-himg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pg-ey{font-size:0.58rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.1rem}
-.pg-h1{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:400;line-height:1.1;margin-bottom:1.1rem}
+.pg-h1{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:400;line-height:1.1;margin-bottom:1.1rem}
 .pg-h1 em{font-style:italic;color:var(--gold2)}
-.pg-lead{font-size:0.95rem;color:rgba(253,252,250,0.72);line-height:1.85;font-weight:300;max-width:60ch}
-.pg-sec{padding:2.5rem 1.1rem;background:var(--white)}
+.pg-lead{font-size:0.95rem;color:rgba(253,252,250,0.74);line-height:1.85;font-weight:300;max-width:52ch}
+@media(min-width:768px){.pg-hin{grid-template-columns:1.02fr 0.98fr;align-items:stretch}.pg-htext{padding:7rem 3.5rem 7rem 5rem;display:flex;flex-direction:column;justify-content:center}.pg-himg{min-height:0;max-height:none}.pg-h1{font-size:3.4rem}.pg-lead{font-size:1.05rem}}
+.pg-sec{padding:3rem 1.1rem;background:var(--white)}
 .pg-sec.sand{background:var(--sand)}
-.pg-sec h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;line-height:1.25;color:var(--ink);margin-bottom:0.9rem}
+.pg-wrap{max-width:900px;margin:0 auto}
+.pg-sec h2{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:400;line-height:1.22;color:var(--ink);margin-bottom:0.9rem}
 .pg-sec h2 em{font-style:italic;color:var(--gold)}
-.pg-sec p{font-size:0.9rem;color:var(--mid);line-height:1.85;font-weight:300;max-width:64ch;margin-bottom:0.9rem}
+.pg-sec p{font-size:0.9rem;color:var(--mid);line-height:1.85;font-weight:300;max-width:66ch;margin-bottom:0.9rem}
 .pg-sec a.inln{color:var(--gold);text-decoration:underline}
+.pg-band{background:var(--ink)}
+.pg-bimg{aspect-ratio:16/8;background:linear-gradient(155deg,#2a2825,#16140f);position:relative;overflow:hidden}
+.pg-bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-width:768px){.pg-sec{padding:4.5rem 5rem}.pg-sec h2{font-size:2rem}.pg-bimg{aspect-ratio:16/5}}
 .faq .q{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);margin:1.2rem 0 0.4rem}
-.faq .a{font-size:0.88rem;color:var(--mid);line-height:1.8;font-weight:300;max-width:64ch;padding-bottom:1rem;border-bottom:1px solid var(--line)}
-.risk-note{background:var(--sand2);border:1px solid var(--line);border-radius:2px;padding:1.1rem 1.2rem;margin-top:1.25rem;font-size:0.78rem;color:var(--mid);line-height:1.75;max-width:70ch}
+.faq .a{font-size:0.88rem;color:var(--mid);line-height:1.8;font-weight:300;max-width:66ch;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.risk-note{background:var(--sand2);border:1px solid var(--line);border-radius:2px;padding:1.1rem 1.2rem;margin-top:1.3rem;font-size:0.78rem;color:var(--mid);line-height:1.75;max-width:72ch}
 .risk-note strong{color:var(--ink);font-weight:500}
-.pg-cta{background:var(--ink);color:var(--white);padding:3rem 1.1rem;text-align:center}
-.pg-cta h2{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:400;margin-bottom:0.8rem}
+.pg-cta{background:var(--ink);color:var(--white);padding:3.2rem 1.1rem;text-align:center}
+.pg-cta h2{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:400;margin-bottom:0.8rem}
 .pg-cta h2 em{font-style:italic;color:var(--gold2)}
 .pg-cta p{font-size:0.85rem;color:rgba(253,252,250,0.6);line-height:1.7;font-weight:300;max-width:48ch;margin:0 auto 1.6rem}
 .pg-btns{display:flex;flex-direction:column;gap:0.6rem;align-items:center}
 .pg-btn{display:inline-block;background:var(--gold);color:var(--ink);padding:0.95rem 2rem;border-radius:2px;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500}
 .pg-btn.o{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.3)}
-@media(min-width:768px){.pg-hero{padding:7.5rem 5rem 4.5rem}.pg-h1{font-size:3.6rem}.pg-lead{font-size:1.05rem}.pg-sec{padding:4.5rem 5rem}.pg-sec h2{font-size:2.1rem}.pg-cta{padding:5rem}.pg-btns{flex-direction:row;justify-content:center}}
+@media(min-width:768px){.pg-cta{padding:5rem}.pg-btns{flex-direction:row;justify-content:center}}
 </style>
-<section class="pg-hero"><div class="pg-in">
-<div class="pg-ey">Conservative veneers · Circular Quay, Sydney</div>
-<h1 class="pg-h1">Veneers planned around your <em>natural teeth</em></h1>
-<p class="pg-lead">The amount of natural tooth preparation required for porcelain veneers varies. Dr Aodhan plans treatment around tooth position, colour, existing restorations and bite, aiming to preserve healthy tooth structure where clinically appropriate.</p>
-</div></section>
-<section class="pg-sec"><h2>How the Aodhan Method informs preparation</h2>
-<p>The five stages, Understand, Design, Preview, Preserve and Refine, bring tooth preservation into the planning process. In suitable cases, a trial smile allows patients to experience the proposed shape before the final restorations are fitted.</p></section>
-<section class="pg-sec sand"><h2>What changes the amount of preparation?</h2>
-<p>Crowding, rotations, underlying colour, fillings, gum health and the proposed tooth shape all influence the restoration design. Not every tooth requires the same approach.</p></section>
-<section class="pg-sec"><h2>Could aligners come first?</h2>
-<p>Where tooth position is a significant factor, clear aligners may be considered before veneers. The aim is to evaluate whether alignment could reduce restorative changes, recognising that orthodontic treatment has its own risks and timeline. <a class="inln" href="/clear-aligners/">Learn about clear aligners</a>.</p></section>
-<section class="pg-sec sand"><h2>Veneers or bonding?</h2>
-<p>Composite bonding may involve less preparation in suitable cases, but both treatments have limitations, maintenance needs and possible future replacement costs. <a class="inln" href="/composite-bonding/">Compare composite bonding</a>.</p></section>
-<section class="pg-sec"><h2>Common questions</h2>
-<div class="faq">
-<div class="q">Are veneers reversible?</div><div class="a">If enamel is removed, that change is irreversible. Even where little preparation is needed, restoration removal and replacement may be required.</div>
-<div class="q">Can I trial my smile?</div><div class="a">The practice process includes a temporary trial smile for appropriate veneer cases, commonly worn for around three weeks. This does not guarantee the final outcome.</div>
-</div>
-<div class="risk-note"><strong>Before you proceed.</strong> Veneers may involve irreversible enamel removal, sensitivity, fracture, debonding, bite changes and future replacement. Suitability is confirmed after an in-person examination. Information on this page is general and is not a substitute for individual clinical advice.</div></section>
-<section class="pg-cta"><h2>See what would suit <em>your teeth.</em></h2>
-<p>Share what you would like to change through the Smile Assessment, or book a consultation with Dr Aodhan.</p>
-<div class="pg-btns"><a class="pg-btn" href="/#assessment">Take the Smile Assessment</a><a class="pg-btn o" href="/book/">Book a consultation</a></div></section>
+<section class="pg-hero"><div class="pg-hin"><div class="pg-htext"><div class="pg-ey">Conservative veneers · Circular Quay, Sydney</div><h1 class="pg-h1">Veneers planned around your <em>natural teeth</em></h1><p class="pg-lead">The amount of natural tooth preparation required for porcelain veneers varies. Dr Aodhan plans treatment around tooth position, colour, existing restorations and bite, aiming to preserve healthy tooth structure where clinically appropriate.</p></div><div class="pg-himg"><img src="/the-aodhan-method/method-why.jpg" alt="Porcelain veneer treatment planning" onerror="this.style.display='none'"></div></div></section><section class="pg-sec "><div class="pg-wrap"><h2>How the Aodhan Method informs preparation</h2><p>The five stages, Understand, Design, Preview, Preserve and Refine, bring tooth preservation into the planning process. In suitable cases, a trial smile allows patients to experience the proposed shape before the final restorations are fitted.</p></div></section><section class="pg-sec sand"><div class="pg-wrap"><h2>What changes the amount of preparation?</h2><p>Crowding, rotations, underlying colour, fillings, gum health and the proposed tooth shape all influence the restoration design. Not every tooth requires the same approach.</p></div></section><section class="pg-band"><div class="pg-bimg"><img src="/the-aodhan-method/method-band-2.jpg" alt="Porcelain veneers" onerror="this.style.display='none'"></div></section><section class="pg-sec "><div class="pg-wrap"><h2>Could aligners come first?</h2><p>Where tooth position is a significant factor, clear aligners may be considered before veneers. The aim is to evaluate whether alignment could reduce restorative changes, recognising that orthodontic treatment has its own risks and timeline. <a class="inln" href="/clear-aligners/">Learn about clear aligners</a>.</p></div></section><section class="pg-sec sand"><div class="pg-wrap"><h2>Veneers or bonding?</h2><p>Composite bonding may involve less preparation in suitable cases, but both treatments have limitations, maintenance needs and possible future replacement costs. <a class="inln" href="/composite-bonding/">Compare composite bonding</a>.</p></div></section><section class="pg-sec "><div class="pg-wrap"><h2>Common questions</h2><div class="faq"><div class="q">Are veneers reversible?</div><div class="a">If enamel is removed, that change is irreversible. Even where little preparation is needed, restoration removal and replacement may be required.</div><div class="q">Can I trial my smile?</div><div class="a">The practice process includes a temporary trial smile for appropriate veneer cases, commonly worn for around three weeks. This does not guarantee the final outcome.</div></div><div class="risk-note"><strong>Before you proceed.</strong> Veneers may involve irreversible enamel removal, sensitivity, fracture, debonding, bite changes and future replacement. Suitability is confirmed after an in-person examination. Information on this page is general and is not a substitute for individual clinical advice.</div></div></section><section class="pg-cta"><h2>See what would suit <em>your teeth.</em></h2><p>Share what you would like to change through the Smile Assessment, or book a consultation with Dr Aodhan.</p><div class="pg-btns"><a class="pg-btn" href="/#assessment">Take the Smile Assessment</a><a class="pg-btn o" href="/book/">Book a consultation</a></div></section>
 <footer>
   <span class="fl">Dr Aodhan Docherty</span>
   <p class="freg">All procedures carry potential risks. Outcomes vary and cannot be guaranteed. <a href="/treatment-information/" style="color:rgba(253,252,250,0.3);text-decoration:underline">Treatment information →</a></p>
